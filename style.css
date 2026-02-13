@@ -1,0 +1,153 @@
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #ffe6e9 0%, #ffccd5 100%); /* Более насыщенный розовый */
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden;
+}
+
+/* Фон с летающими сердцами */
+.bg-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* Фон на заднем плане */
+}
+
+.bg-hearts span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 30px;
+    animation: floatUp 10s linear infinite;
+    opacity: 0;
+}
+
+/* Анимация полета */
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 0; }
+    20% { opacity: 0.7; }
+    100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+
+/* Настраиваем каждое сердечко (разная скорость и позиция) */
+.bg-hearts span:nth-child(1) { left: 5%; animation-duration: 8s; animation-delay: 0s; }
+.bg-hearts span:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 2s; }
+.bg-hearts span:nth-child(3) { left: 25%; animation-duration: 10s; animation-delay: 4s; }
+.bg-hearts span:nth-child(4) { left: 35%; animation-duration: 14s; animation-delay: 1s; }
+.bg-hearts span:nth-child(5) { left: 45%; animation-duration: 9s; animation-delay: 3s; }
+.bg-hearts span:nth-child(6) { left: 55%; animation-duration: 11s; animation-delay: 5s; }
+.bg-hearts span:nth-child(7) { left: 65%; animation-duration: 13s; animation-delay: 2s; }
+.bg-hearts span:nth-child(8) { left: 75%; animation-duration: 15s; animation-delay: 4s; }
+.bg-hearts span:nth-child(9) { left: 85%; animation-duration: 9s; animation-delay: 1s; }
+.bg-hearts span:nth-child(10) { left: 95%; animation-duration: 11s; animation-delay: 3s; }
+/* ... и так далее для остальных */
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10; /* Карточка поверх фона */
+}
+
+.card {
+    /* Эффект матового стекла */
+    background: rgba(255, 255, 255, 0.65); /* Полупрозрачный белый */
+    backdrop-filter: blur(15px); /* Размытие фона за карточкой */
+    -webkit-backdrop-filter: blur(15px); /* Для Safari */
+    
+    padding: 40px;
+    border-radius: 30px;
+    
+    /* Тонкая, элегантная обводка вместо толстой рамки */
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    
+    /* Мягкая тень */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    
+    text-align: center;
+    max-width: 90%;
+    width: 400px;
+    
+    /* Небольшая анимация появления */
+    animation: popIn 0.5s ease;
+}
+
+/* Добавим анимацию появления карточки */
+@keyframes popIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #ff4d6d;
+    font-size: 2.2rem;
+    margin: 15px 0;
+}
+
+.sub-text {
+    color: #888;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.gif {
+    width: 100%;
+    max-width: 180px;
+    border-radius: 15px;
+    /* Небольшая тень для картинки */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 15px 35px; /* Чуть больше воздуха */
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 20px; /* Менее скругленные, более современные */
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800; /* Жирный текст */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Пружинистая анимация */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+#yes-btn {
+    background: linear-gradient(45deg, #ff4d6d, #ff8fa3); /* Градиент на кнопке */
+    color: white;
+}
+
+#yes-btn:hover {
+    transform: scale(1.1) rotate(-2deg); /* Поворот при наведении */
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+}
+
+#no-btn {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #eee;
+}
+
+#no-btn:hover {
+    background-color: #f0f0f0;
+}
+
+.hidden {
+    display: none;
+}

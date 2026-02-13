@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Летающие сердечки на фоне -->
+    <div class="bg-hearts">
+        <span>❤️</span><span>💖</span><span>💕</span><span>💗</span>
+        <span>❤️</span><span>💖</span><span>💕</span><span>💗</span>
+        <span>❤️</span><span>💖</span><span>💕</span><span>💗</span>
+        <span>❤️</span><span>💖</span><span>💕</span><span>💗</span>
+        <span>❤️</span><span>💖</span><span>💕</span><span>💗</span>
+    </div>
+
+    <!-- Музыка (скрытая, запустится по клику на страницу) -->
+    <!-- Замени src на ссылку на вашу песню, если хочешь -->
+    <audio id="music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-cute.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="wrapper">
+        <div class="card">
+            <div id="question-screen">
+                <!-- Твои гифки (убедись, что имена файлов верные!) -->
+                <img class="gif" src="bear.gif" alt="Cute bear">
+                <h1>Ты будешь моей валентинкой?</h1>
+                <p class="sub-text">Подумай хорошенько... 😏</p>
+                <div class="buttons">
+                    <button id="yes-btn">Да! ❤️</button>
+                    <button id="no-btn">Нет</button>
+                </div>
+            </div>
+
+            <div id="success-screen" class="hidden">
+                <img class="gif" src="kiss.gif" alt="Kisses">
+                <h1>Ура!</h1>
+                <p class="sub-text">С 14 февраля, солнышко!</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
